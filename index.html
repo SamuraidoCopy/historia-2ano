@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura da História com Elisa - 2º Ano</title>
+  <meta name="description" content="Site interativo para revisar História do Brasil no 2º ano: Grandes Navegações, povos indígenas e Hans Staden.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <header class="topbar" aria-label="Cabecalho do estudo">
+      <div>
+        <p class="eyebrow">História - 2º ano - 2º bimestre</p>
+        <h1>Aventura da História com Elisa</h1>
+      </div>
+      <button class="icon-toggle" id="calm-toggle" type="button" aria-pressed="false" title="Ativar modo calmo">
+        <span class="toggle-dot" aria-hidden="true"></span>
+        <span>Modo calmo</span>
+      </button>
+    </header>
+
+    <section class="mission-panel" aria-labelledby="mission-title">
+      <div class="mascot" aria-hidden="true">
+        <span class="ship-mast"></span>
+        <span class="ship-sail"></span>
+        <span class="ship-hull"></span>
+      </div>
+      <div>
+        <h2 id="mission-title">Olá, Elisa!</h2>
+        <p>Hoje vamos revisar História em passos curtos. Você pode ler, tocar nos botões e tentar de novo com calma.</p>
+      </div>
+    </section>
+
+    <nav class="routine" aria-label="Rotina visual da revisão">
+      <a href="#explore" class="routine-step is-active" data-step="1">
+        <span>1</span>
+        <strong>Explorar</strong>
+      </a>
+      <a href="#organize" class="routine-step" data-step="2">
+        <span>2</span>
+        <strong>Organizar</strong>
+      </a>
+      <a href="#quiz" class="routine-step" data-step="3">
+        <span>3</span>
+        <strong>Responder</strong>
+      </a>
+      <a href="#certificate" class="routine-step" data-step="4">
+        <span>4</span>
+        <strong>Comemorar</strong>
+      </a>
+    </nav>
+
+    <section class="study-grid" id="explore" aria-labelledby="explore-title">
+      <div class="section-heading">
+        <p class="eyebrow">Passo 1</p>
+        <h2 id="explore-title">Explore os cartoes</h2>
+        <p>Escolha um tema. Leia uma ideia por vez.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Temas de História">
+        <button class="tab is-selected" type="button" role="tab" aria-selected="true" data-topic="navegacoes">Navegações</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-topic="instrumentos">Instrumentos</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-topic="indigenas">Indígenas</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-topic="hans">Hans Staden</button>
+      </div>
+
+      <div class="flashcard-stage">
+        <button class="nav-button" id="prev-card" type="button" title="Cartão anterior" aria-label="Cartão anterior">&lsaquo;</button>
+        <article class="history-card" id="history-card" tabindex="0" aria-live="polite">
+          <div class="card-illustration" id="card-illustration" aria-hidden="true"></div>
+          <p class="topic-label" id="topic-label">Grandes Navegações</p>
+          <h3 id="card-title">Viagens pelo mar</h3>
+          <p id="card-text">As Grandes Navegações foram viagens feitas por europeus pelo oceano.</p>
+          <button class="sound-button" id="repeat-card" type="button">Repetir ideia</button>
+        </article>
+        <button class="nav-button" id="next-card" type="button" title="Próximo cartão" aria-label="Próximo cartão">&rsaquo;</button>
+      </div>
+
+      <div class="card-strip" id="card-strip" aria-label="Lista de cartões do tema selecionado"></div>
+    </section>
+
+    <section class="content-panel" id="organize" aria-labelledby="organize-title">
+      <div class="section-heading">
+        <p class="eyebrow">Passo 2</p>
+        <h2 id="organize-title">Organize a matéria</h2>
+        <p>Primeiro veja a ordem dos assuntos. Depois coloque cada cartão no grupo certo.</p>
+      </div>
+
+      <div class="timeline" aria-label="Linha do tempo simples">
+        <div class="timeline-item">
+          <span>1</span>
+          <strong>Povos indígenas</strong>
+          <small>Já viviam no Brasil. A apostila destaca os Tupis no litoral.</small>
+        </div>
+        <div class="timeline-item">
+          <span>2</span>
+          <strong>Chegada de Cabral</strong>
+          <small>Pedro Álvares Cabral chegou ao Brasil em 22 de abril de 1500.</small>
+        </div>
+        <div class="timeline-item">
+          <span>3</span>
+          <strong>Hans Staden</strong>
+          <small>Alemão que viveu uma experiência difícil no Brasil e escreveu relatos.</small>
+        </div>
+      </div>
+
+      <div class="sorting-area">
+        <div class="fact-pool" id="fact-pool"></div>
+        <div class="drop-grid" aria-label="Categorias para organizar">
+          <button class="drop-zone" type="button" data-group="motivos">
+            <span class="zone-icon" aria-hidden="true">?</span>
+            <strong>Motivos</strong>
+            <small id="count-motivos">0 / 3</small>
+          </button>
+          <button class="drop-zone" type="button" data-group="instrumentos">
+            <span class="zone-icon" aria-hidden="true">+</span>
+            <strong>Instrumentos</strong>
+            <small id="count-instrumentos">0 / 5</small>
+          </button>
+          <button class="drop-zone" type="button" data-group="pessoas">
+            <span class="zone-icon" aria-hidden="true">i</span>
+            <strong>Pessoas e povos</strong>
+            <small id="count-pessoas">0 / 4</small>
+          </button>
+        </div>
+      </div>
+      <p class="feedback" id="sorting-feedback" role="status">Escolha um cartão para começar.</p>
+      <button class="secondary-action" id="reset-sorting" type="button">Reiniciar organização</button>
+    </section>
+
+    <section class="content-panel" id="quiz" aria-labelledby="quiz-title">
+      <div class="section-heading">
+        <p class="eyebrow">Passo 3</p>
+        <h2 id="quiz-title">Quiz sem pressa</h2>
+        <p>Leia a pergunta e escolha a resposta. Se errar, pode tentar de novo.</p>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-progress" aria-hidden="true">
+          <span id="quiz-progress-fill"></span>
+        </div>
+        <p class="question-count" id="question-count">Pergunta 1 de 8</p>
+        <h3 id="question-text">Pergunta</h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <p class="feedback" id="quiz-feedback" role="status">Escolha uma resposta quando estiver pronta.</p>
+        <button class="primary-action" id="next-question" type="button" disabled>Próxima</button>
+      </div>
+    </section>
+
+    <section class="content-panel certificate" id="certificate" aria-labelledby="certificate-title">
+      <div class="section-heading">
+        <p class="eyebrow">Passo 4</p>
+        <h2 id="certificate-title">Final da revisão</h2>
+      </div>
+      <div class="certificate-card">
+        <span class="badge" aria-hidden="true">OK</span>
+        <h3>Muito bem, Elisa!</h3>
+        <p>Você revisou Grandes Navegações, instrumentos, povos indígenas e Hans Staden.</p>
+        <p class="score-line" id="score-line">Complete o quiz para ver sua pontuação.</p>
+        <button class="primary-action" id="restart-all" type="button">Estudar de novo</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
